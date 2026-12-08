@@ -1,0 +1,7 @@
+REM Windows: agent2 sem perguntas, como o agente-windows.ps1 instala. A PSK já está no arquivo
+REM (ACL restrita) antes da instalação; nada de TLSPSKVALUE nem de log detalhado (/l*v).
+msiexec /i zabbix_agent2-8.0.0-windows-amd64-openssl.msi /qn SKIP=fw DONOTSTART=1 ^
+  SERVER=127.0.0.1 SERVERACTIVE=192.168.56.21 HOSTNAME=srv-win-01 ^
+  HOSTMETADATA="os=windows;amb=local" ^
+  TLSCONNECT=psk TLSACCEPT=psk TLSPSKIDENTITY=PSK-autorregistro-esteiralab ^
+  TLSPSKFILE="C:\ProgramData\esteiralab\autorregistro.psk"

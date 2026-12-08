@@ -1,0 +1,10 @@
+# /etc/zabbix/zabbix_agent2.d/esteiralab-autorregistro.conf (Ubuntu), como o agente-linux.sh grava.
+# Server, ServerActive e Hostname saem do zabbix_agent2.conf principal (o pacote já os traz).
+Server=127.0.0.1
+ServerActive=192.168.56.21
+Hostname=srv-lnx-01
+HostMetadata=os=linux;amb=local
+TLSConnect=psk
+TLSAccept=psk
+TLSPSKIdentity=PSK-autorregistro-esteiralab
+TLSPSKFile=/etc/zabbix/esteiralab-autorregistro.psk

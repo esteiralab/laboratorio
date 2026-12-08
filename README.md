@@ -26,6 +26,7 @@ de trabalho e **não recebe pull request**: o que for aceito lá seria apagado n
 | [`02-zabbix-dr`](labs/02-zabbix-dr/README.md) | [Zabbix 8.0 com recuperação de desastre: backup do PostgreSQL por pull, perda total de VM e restauração com RTO e RPO medidos](https://esteiralab.com.br/artigos/zabbix-8-recuperacao-de-desastre/) | as do artigo 1 + zabbix-bkp |
 | [`03-zabbix-proxy-aws`](labs/03-zabbix-proxy-aws/README.md) | [Zabbix 8.0 com proxy na AWS: servidor em casa, nenhuma porta aberta e teste de queda do link com perda zero](https://esteiralab.com.br/artigos/zabbix-8-proxy-aws/) | as do artigo 1 + uma EC2 na sua conta da AWS |
 | [`04-zabbix-autorregistro`](labs/04-zabbix-autorregistro/README.md) | [Hosts novos sem clicar: autorregistro do agente no Zabbix 8 com Windows Server e Linux](https://esteiralab.com.br/artigos/zabbix-8-autorregistro-windows-linux/) | as do artigo 1 + srv-lnx-01 e srv-win-01 (Windows Server de avaliação) |
+| [`05-zabbix-autorregistro-aws`](labs/05-zabbix-autorregistro-aws/README.md) | [Zabbix 8 na AWS: instâncias que se cadastram sozinhas pelo proxy](https://esteiralab.com.br/artigos/zabbix-8-autorregistro-aws-proxy/) | as dos artigos 1, 3 e 4 + EC2 na sua conta da AWS |
 | [`08-zabbix-atualizacao-7-para-8`](labs/08-zabbix-atualizacao-7-para-8/README.md) | [Atualizar o Zabbix 7.0 LTS para o 8.0 LTS: banco, templates e o que quebrou](https://esteiralab.com.br/artigos/zabbix-8-atualizacao-7-para-8/) | upg-app, upg-db, upg-proxy (próprias) |
 
 Os demais laboratórios entram aqui quando o artigo deles for publicado e o laboratório for
@@ -40,6 +41,7 @@ reexecutado do zero.
 | Computador (artigo 3) | o mesmo do artigo 1 (**9 GB de RAM livres**), mais OpenTofu e AWS CLI |
 | Conta da AWS (artigo 3) | conta pessoal, com orçamento e alerta; uma sessão de 4 horas custa cerca de US$ 0,10 (veja o `TESTADO-EM.md` do lab) |
 | Computador (artigo 4) | o mesmo do artigo 1, mais **4 GB** para as duas VMs novas e **uns 9 GB** de download da box do Windows Server de avaliação |
+| Computador e conta da AWS (artigo 5) | os dos artigos 3 e 4; as EC2 a mais ficam em `t3.micro` com trava de custo (`trava_horas`) |
 | Computador (artigo 8) | o mesmo, com **5 GB de RAM livres** (VMs próprias) |
 
 Os scripts dos artigos rodam no **Windows PowerShell 5.1** (Windows sem WSL) ou dentro das

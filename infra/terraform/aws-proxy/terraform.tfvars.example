@@ -1,0 +1,9 @@
+# Copie para terraform.tfvars (fica no .gitignore) e preencha.
+meu_ip_cidr       = "203.0.113.10/32"         # https://checkip.amazonaws.com + /32
+chave_publica_ssh = "~/.ssh/esteiralab-proxy.pub"
+# regiao          = "sa-east-1"
+# tipo_instancia  = "t3.micro"
+# Artigo 5:
+# artigo        = "05"
+# agentes_linux = ["srv-aws-01"]
+# trava_horas   = 5

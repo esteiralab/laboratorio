@@ -40,5 +40,7 @@ Cada lab diz no README dele quais VMs sobem, em que ordem e quanta RAM pede.
 
 ## Nuvem
 
-Os esqueletos de nuvem (OpenTofu e `cloud-init`) **não estão neste repositório ainda**: entram
-quando o artigo que os usa for publicado e o passo a passo tiver sido executado numa conta real.
+Por enquanto, só o módulo da AWS do [lab 03](../labs/03-zabbix-proxy-aws/README.md) está aqui
+(`infra/terraform/aws-proxy/`, OpenTofu): uma EC2 com o Zabbix proxy, na **sua** conta. Os outros
+esqueletos de nuvem **não estão neste repositório ainda**: entram quando o artigo que os usa for
+publicado e o passo a passo tiver sido executado numa conta real.

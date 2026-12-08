@@ -58,7 +58,11 @@ def checar_sintaxe() -> None:
     n = 0
     for caminho in arquivos(".yaml", ".yml"):
         try:
-            list(yaml.safe_load_all(caminho.read_text(encoding="utf-8")))
+            texto = caminho.read_text(encoding="utf-8")
+            if "terraform" in caminho.relative_to(RAIZ).parts:
+                # Modelo do templatefile do OpenTofu: as linhas de diretiva (%{ if ... }) não são YAML.
+                texto = "\n".join(l for l in texto.splitlines() if not l.lstrip().startswith("%{"))
+            list(yaml.safe_load_all(texto))
             n += 1
         except yaml.YAMLError as e:
             erro(f"YAML inválido: {caminho.relative_to(RAIZ)}: {e}")

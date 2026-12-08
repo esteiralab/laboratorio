@@ -1,0 +1,25 @@
+#cloud-config
+# Esteira Lab, artigos 3 e 5: instala o Zabbix proxy (SQLite) e o agent2 na versão exata.
+# O proxy fica parado até a PSK chegar (proxy-configurar.sh, por SSH).
+timezone: America/Sao_Paulo
+write_files:
+  - path: /etc/esteiralab-proxy.env
+    permissions: "0644"
+    content: |
+      ZABBIX_LINHA=${zabbix_linha}
+      ZABBIX_VERSAO=${zabbix_versao}
+      IP_CASA=${ip_casa}
+  - path: /opt/esteiralab/instalar-proxy.sh
+    permissions: "0755"
+    encoding: b64
+    content: ${script_b64}
+  - path: /opt/esteiralab/proxy-configurar.sh
+    permissions: "0755"
+    encoding: b64
+    content: ${configurar_b64}
+runcmd:
+%{ if trava_min > 0 ~}
+  # Trava de custo: desliga (e, com instance_initiated_shutdown_behavior=terminate, termina).
+  - [shutdown, -h, "+${trava_min}", "esteiralab: trava de custo"]
+%{ endif ~}
+  - [bash, -c, "/opt/esteiralab/instalar-proxy.sh > /var/log/esteiralab-instalar.log 2>&1"]

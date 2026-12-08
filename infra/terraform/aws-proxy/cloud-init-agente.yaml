@@ -1,0 +1,16 @@
+#cloud-config
+# Esteira Lab, artigo 5: instância Linux que se registra sozinha pelo proxy.
+# O cloud-init só instala o zabbix-agent2 na versão exata e o deixa PARADO. A PSK do
+# autorregistro e a configuração chegam por SSH (agente-linux.sh com ZBX_PSK_STDIN=1),
+# porque o user_data fica legível na AWS e no estado do OpenTofu.
+timezone: America/Sao_Paulo
+write_files:
+  - path: /opt/esteiralab/agente-linux.sh
+    permissions: "0755"
+    encoding: b64
+    content: ${script_b64}
+runcmd:
+%{ if trava_min > 0 ~}
+  - [shutdown, -h, "+${trava_min}", "esteiralab: trava de custo"]
+%{ endif ~}
+  - [bash, -c, "ACAO=pacote ZABBIX_LINHA=${zabbix_linha} ZABBIX_VERSAO=${zabbix_versao} /opt/esteiralab/agente-linux.sh > /var/log/esteiralab-agente.log 2>&1 && install -d -m 0755 /var/lib/esteiralab && date -Is > /var/lib/esteiralab/instalado"]

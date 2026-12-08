@@ -20,11 +20,12 @@ de trabalho e **não recebe pull request**: o que for aceito lá seria apagado n
 
 ## Mapa dos artigos
 
-| Lab | Artigo | VMs |
+| Lab | Artigo no site | VMs |
 |---|---|---|
-| [`01-zabbix-8-pacotes`](labs/01-zabbix-8-pacotes/README.md) | Zabbix 8.0 LTS com pacotes oficiais: servidor e frontend numa VM, PostgreSQL em outra, monitorando o primeiro host | zabbix-db, zabbix-app, host-01 |
-| [`02-zabbix-dr`](labs/02-zabbix-dr/README.md) | DR do Zabbix: backup do PostgreSQL, perda total de VM e restauração medida (RTO e RPO) | as do artigo 1 + zabbix-bkp |
-| [`08-zabbix-atualizacao-7-para-8`](labs/08-zabbix-atualizacao-7-para-8/README.md) | Atualizar o Zabbix 7.0 LTS para o 8.0 LTS: banco, templates, o que quebrou e a volta atrás medida | upg-app, upg-db, upg-proxy (próprias) |
+| [`01-zabbix-8-pacotes`](labs/01-zabbix-8-pacotes/README.md) | [Zabbix 8.0 LTS com pacotes oficiais: servidor e frontend numa VM, PostgreSQL em outra, monitorando o primeiro host](https://esteiralab.com.br/artigos/zabbix-8-pacotes-postgresql-separado/) | zabbix-db, zabbix-app, host-01 |
+| [`02-zabbix-dr`](labs/02-zabbix-dr/README.md) | [Zabbix 8.0 com recuperação de desastre: backup do PostgreSQL por pull, perda total de VM e restauração com RTO e RPO medidos](https://esteiralab.com.br/artigos/zabbix-8-recuperacao-de-desastre/) | as do artigo 1 + zabbix-bkp |
+| [`03-zabbix-proxy-aws`](labs/03-zabbix-proxy-aws/README.md) | [Zabbix 8.0 com proxy na AWS: servidor em casa, nenhuma porta aberta e teste de queda do link com perda zero](https://esteiralab.com.br/artigos/zabbix-8-proxy-aws/) | as do artigo 1 + uma EC2 na sua conta da AWS |
+| [`08-zabbix-atualizacao-7-para-8`](labs/08-zabbix-atualizacao-7-para-8/README.md) | [Atualizar o Zabbix 7.0 LTS para o 8.0 LTS: banco, templates e o que quebrou](https://esteiralab.com.br/artigos/zabbix-8-atualizacao-7-para-8/) | upg-app, upg-db, upg-proxy (próprias) |
 
 Os demais laboratórios entram aqui quando o artigo deles for publicado e o laboratório for
 reexecutado do zero.
@@ -35,6 +36,8 @@ reexecutado do zero.
 |---|---|
 | Computador (artigo 1) | VirtualBox 7.2 e Vagrant 2.4; **9 GB de RAM livres**; uns 20 GB de disco para as VMs |
 | Computador (artigo 2) | o mesmo, com **10 GB de RAM livres** |
+| Computador (artigo 3) | o mesmo do artigo 1 (**9 GB de RAM livres**), mais OpenTofu e AWS CLI |
+| Conta da AWS (artigo 3) | conta pessoal, com orçamento e alerta; uma sessão de 4 horas custa cerca de US$ 0,10 (veja o `TESTADO-EM.md` do lab) |
 | Computador (artigo 8) | o mesmo, com **5 GB de RAM livres** (VMs próprias) |
 
 Os scripts dos artigos rodam no **Windows PowerShell 5.1** (Windows sem WSL) ou dentro das

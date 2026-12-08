@@ -1,0 +1,3 @@
+# Arquivo: /etc/postgresql/16/main/postgresql.conf (zabbix-db). Testado em 2026-11-24.
+# Única mudança: escutar também no IP da rede host-only, para o zabbix-app conectar.
+listen_addresses = 'localhost,192.168.56.22'

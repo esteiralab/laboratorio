@@ -1,0 +1,37 @@
+# Segredos e configuração local: nunca versionar
+.env
+.env.*
+!.env.example
+lab.env
+*.psk
+*.psk.txt
+*.pem
+*.key
+id_*
+
+# OpenTofu / Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+*.tfplan
+
+# Saídas de execução (relatórios, resultados temporários)
+saidas/
+benchmarks/resultados/tmp/
+
+# Python e editores
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Vagrant (estado local das VMs)
+.vagrant/
+*.vdi

@@ -1,0 +1,154 @@
+# LABORATÓRIO DE ESTUDO: NÃO É PRODUÇÃO. Rede interna do VirtualBox, senhas de laboratório.
+#
+# Esteira Lab: VMs dos tutoriais (pacotes oficiais em VM, banco em VM separada).
+#
+# | VM         | Papel                                  | IP             | vCPU | RAM  | Lab    |
+# |------------|----------------------------------------|----------------|------|------|--------|
+# | zabbix-db  | PostgreSQL 16                          | 192.168.56.22  | 2    | 2 GB | 01, 02 |
+# | zabbix-app | Zabbix server, frontend (nginx), agent2| 192.168.56.21  | 2    | 2 GB | 01, 02 |
+# | host-01    | Primeiro host monitorado               | 192.168.56.41  | 1    | 1 GB | 01, 02 |
+# | zabbix-bkp | Servidor de backup (pull)              | 192.168.56.23  | 1    | 1 GB | 02     |
+# | upg-db     | PostgreSQL 16 (Zabbix 7.0 -> 8.0)      | 192.168.56.32  | 2    | 2 GB | 08     |
+# | upg-app    | Zabbix server e frontend 7.0 -> 8.0    | 192.168.56.31  | 2    | 2 GB | 08     |
+# | upg-proxy  | Proxy 7.0 -> 8.0                       | 192.168.56.33  | 1    | 1 GB | 08     |
+#
+# Rede host-only 192.168.56.0/24, fora da faixa do InfraLocal (.10 é a lab-base;
+# o DHCP do VirtualBox usa de .101 a .254). Nome no VirtualBox: <prefixo><vm>, com o prefixo
+# "esteiralab-" (padrão) ou o valor de ESTEIRALAB_PREFIXO_VM (variável de ambiente ou lab.env)
+# (o dr-desastre.ps1 só aceita destruir VMs com esse prefixo).
+#
+# Lab 01 (instalação manual, comando a comando):
+#   vagrant up zabbix-db zabbix-app host-01
+# Lab 02 (DR): veja labs/02-zabbix-dr/README.md. A zabbix-bkp não sobe sozinha:
+#   vagrant up zabbix-bkp
+# Lab 08 (atualização do 7.0 para o 8.0): veja labs/08-zabbix-atualizacao-7-para-8/README.md.
+#   vagrant up upg-db upg-app upg-proxy
+#
+# Provisionadores:
+#   base        sempre, na criação: aviso de estudo (/etc/motd), marcador /etc/esteiralab-lab,
+#               fuso, atualização, relógio (só isso no lab 01)
+#   dr-arquivos só quando pedido (--provision-with): copia os scripts de DR para a VM
+#   banco, app  só quando pedido: reinstalação automatizada usada na reconstrução do DR
+#   bkp         na criação da zabbix-bkp
+#
+# VMs de outros labs: cada lab que precisa de VM própria tem um arquivo vagrant.rb na pasta dele
+# (labs/NN-*/vagrant.rb). Este Vagrantfile carrega todos os que existirem, de modo que a cópia
+# pública só traz as VMs dos labs publicados.
+#
+# Versões: versoes.env (mesma pasta) e labs/NN-*/versoes.env. Nada de "latest".
+
+def ler_versoes
+  arquivos = [File.join(__dir__, "versoes.env")] +
+             Dir.glob(File.join(__dir__, "..", "..", "labs", "*", "versoes.env")).sort
+  arquivos.each_with_object({}) do |arquivo, v|
+    File.readlines(arquivo).each do |linha|
+      linha = linha.strip
+      next if linha.empty? || linha.start_with?("#")
+      chave, valor = linha.split("=", 2)
+      v[chave] = valor
+    end
+  end
+end
+
+V = ler_versoes
+
+# Prefixo do nome das VMs no VirtualBox. Padrão "esteiralab-". Quem já tem VMs com esses nomes define
+# ESTEIRALAB_PREFIXO_VM (variável de ambiente ou lab.env, nesta ordem) antes do "vagrant up", e os
+# scripts dos labs usam o mesmo valor (Get-LabPrefixoVm em scripts/lib/lab-env.ps1).
+def ler_prefixo_vm
+  valor = ENV["ESTEIRALAB_PREFIXO_VM"].to_s.strip
+  if valor.empty?
+    raiz = File.expand_path("../..", __dir__)
+    arquivo = [File.join(raiz, "lab.env"), File.join(raiz, "lab.env.example")].find { |f| File.exist?(f) }
+    if arquivo
+      File.readlines(arquivo).each do |linha|
+        linha = linha.strip
+        next if linha.empty? || linha.start_with?("#")
+        chave, v = linha.split("=", 2)
+        valor = v.to_s.strip if chave.to_s.strip == "ESTEIRALAB_PREFIXO_VM"
+      end
+    end
+  end
+  return "esteiralab-" if valor.empty?
+  abort("ESTEIRALAB_PREFIXO_VM invalido (#{valor}): use letras, numeros, ponto, hifen e sublinhado.") unless valor.match?(/\A[A-Za-z0-9][A-Za-z0-9._-]*\z/)
+  valor
+end
+
+PREFIXO_VM = ler_prefixo_vm
+REDE = {
+  "app" => "192.168.56.21",
+  "db"  => "192.168.56.22",
+  "bkp" => "192.168.56.23",
+}
+DR_SCRIPTS = File.expand_path("../../labs/02-zabbix-dr/vm", __dir__)
+
+# A ordem importa: o banco sobe antes do app (evita "database is down" no primeiro boot).
+VMS = {
+  "zabbix-db"  => { ip: REDE["db"],  cpus: 2, memoria: 2048 },
+  "zabbix-app" => { ip: REDE["app"], cpus: 2, memoria: 2048 },
+  "host-01"    => { ip: "192.168.56.41", cpus: 1, memoria: 1024 },
+  "zabbix-bkp" => { ip: REDE["bkp"], cpus: 1, memoria: 1024, autostart: false },
+  # Lab 08 (atualização do 7.0 para o 8.0): só o provisionador base. O Zabbix 7.0 entra pelos
+  # scripts de labs/08-zabbix-atualizacao-7-para-8. Sempre com os nomes:
+  #   vagrant up upg-db upg-app upg-proxy
+  "upg-db"    => { ip: "192.168.56.32", cpus: 2, memoria: 2048, autostart: false },
+  "upg-app"   => { ip: "192.168.56.31", cpus: 2, memoria: 2048, autostart: false },
+  "upg-proxy" => { ip: "192.168.56.33", cpus: 1, memoria: 1024, autostart: false },
+}
+
+ENV_COMUM = {
+  "TZ_LAB"         => V.fetch("TZ"),
+  "ZABBIX_LINHA"   => V.fetch("ZABBIX_LINHA"),
+  "ZABBIX_VERSAO"  => V.fetch("ZABBIX_VERSAO"),
+  "POSTGRES_MAJOR" => V.fetch("POSTGRES_MAJOR"),
+  "APP_IP"         => REDE["app"],
+  "DB_IP"          => REDE["db"],
+  "BKP_IP"         => REDE["bkp"],
+}
+
+# VM Ubuntu do laboratório: rede, VirtualBox, provisionador base e a cópia (sob pedido) dos
+# scripts de DR. O bloco recebido recebe a VM (m) e o nome, para os provisionadores do lab.
+# Os vagrant.rb dos labs usam esta função para as VMs Ubuntu deles.
+def vm_ubuntu(config, nome, vm, env_base = ENV_COMUM)
+  config.vm.define nome, autostart: vm.fetch(:autostart, true) do |m|
+    m.vm.hostname = nome
+    m.vm.network "private_network", ip: vm[:ip]
+    m.vm.provider "virtualbox" do |vb|
+      vb.name   = "#{PREFIXO_VM}#{nome}"
+      vb.memory = vm[:memoria]
+      vb.cpus   = vm[:cpus]
+      vb.gui    = false
+      vb.customize ["modifyvm", :id, "--audio-driver", "none"]
+      vb.customize ["modifyvm", :id, "--usb", "off"]
+    end
+    m.vm.provision "base", type: "shell", path: "provision/base.sh", env: env_base
+    # Scripts de DR na VM (/opt/esteiralab-dr). Só com --provision-with dr-arquivos.
+    m.vm.provision "dr-arquivos", type: "file", run: "never",
+      source: DR_SCRIPTS, destination: "/tmp/esteiralab-dr"
+    yield m if block_given?
+  end
+end
+
+Vagrant.configure("2") do |config|
+  config.vm.box = V.fetch("UBUNTU_BOX")
+  config.vm.box_version = V.fetch("UBUNTU_BOX_VERSION")
+  config.vm.box_check_update = false
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  VMS.each do |nome, vm|
+    vm_ubuntu(config, nome, vm) do |m|
+      case nome
+      when "zabbix-db"
+        m.vm.provision "banco", type: "shell", run: "never", path: "provision/banco.sh", env: ENV_COMUM
+      when "zabbix-app"
+        m.vm.provision "app", type: "shell", run: "never", path: "provision/app.sh", env: ENV_COMUM
+      when "zabbix-bkp"
+        m.vm.provision "bkp-arquivos", type: "file", source: DR_SCRIPTS, destination: "/tmp/esteiralab-dr"
+        m.vm.provision "bkp", type: "shell", path: "provision/bkp.sh", env: ENV_COMUM
+      end
+    end
+  end
+end
+
+# VMs e provisionadores extras de cada lab (labs/NN-*/vagrant.rb), em ordem de nome.
+Dir.glob(File.join(__dir__, "..", "..", "labs", "*", "vagrant.rb")).sort.each { |arquivo| load arquivo }

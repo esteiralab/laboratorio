@@ -1,0 +1,5 @@
+# Fim de linha LF em tudo: os scripts rodam em Linux (containers e VMs de nuvem),
+# e um CRLF vindo do Windows quebra o shebang e o .env.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

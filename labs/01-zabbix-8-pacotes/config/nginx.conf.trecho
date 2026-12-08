@@ -1,0 +1,9 @@
+# Arquivo: /etc/zabbix/nginx.conf (zabbix-app), ligado em /etc/nginx/conf.d/zabbix.conf.
+# Testado em 2026-11-24. O pacote traz as duas linhas comentadas ("#  listen 8080;" e
+# "#  server_name example.com;"). Descomente e ajuste:
+server {
+        listen           80;
+        server_name      192.168.56.21;
+# E remova o site padrão do nginx, que também escuta na 80:
+#   sudo rm /etc/nginx/sites-enabled/default
+# Sem TLS no laboratório (rede host-only); em produção, HTTPS.

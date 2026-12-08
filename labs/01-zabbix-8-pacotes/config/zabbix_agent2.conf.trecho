@@ -1,0 +1,5 @@
+# Arquivo: /etc/zabbix/zabbix_agent2.conf (host-01). Testado em 2026-11-24 (agent2 8.0.0).
+# Passivo (o server busca, porta 10050) e ativo (o agente envia para a 10051).
+Server=192.168.56.21
+ServerActive=192.168.56.21
+Hostname=host-01

@@ -1,0 +1,9 @@
+# Arquivo: /etc/zabbix/zabbix_server.conf (zabbix-app). Testado em 2026-11-24 (Zabbix 8.0.0).
+# No 8.0, DBName=zabbix e DBUser=zabbix já vêm ativos no arquivo do pacote: só duas linhas mudam.
+# Troque só as linhas comentadas "# DBHost=localhost" e "# DBPassword=" (cuidado: o arquivo também
+# tem "# DBName=" e "# DBUser=" de exemplo; um sed amplo duplica as linhas).
+# Permissão do pacote: 600, dono root (o server lê o arquivo como root antes de baixar o privilégio).
+# <senha> é a senha de laboratório (LAB_SENHA do lab.env.example): só vale neste laboratório de estudo.
+# Fora do laboratório, use uma senha forte e guarde-a num cofre de segredos.
+DBHost=192.168.56.22
+DBPassword=<senha>

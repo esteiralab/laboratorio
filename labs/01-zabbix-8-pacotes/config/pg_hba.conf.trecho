@@ -1,0 +1,4 @@
+# Arquivo: /etc/postgresql/16/main/pg_hba.conf (zabbix-db). Testado em 2026-11-24.
+# Uma linha só: o usuário zabbix, no banco zabbix, vindo só do zabbix-app.
+# TYPE  DATABASE  USER    ADDRESS            METHOD
+host    zabbix    zabbix  192.168.56.21/32   scram-sha-256

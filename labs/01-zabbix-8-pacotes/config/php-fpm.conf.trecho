@@ -1,0 +1,4 @@
+; Arquivo: /etc/zabbix/php-fpm.conf (pool do Zabbix, zabbix-app). Testado em 2026-11-24.
+; O pool do Zabbix 8.0 NÃO traz a linha de fuso; o php.ini também vem sem (";date.timezone =").
+; Acrescente no fim do arquivo:
+php_value[date.timezone] = America/Sao_Paulo

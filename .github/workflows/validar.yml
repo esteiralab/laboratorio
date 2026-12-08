@@ -1,0 +1,42 @@
+# Valida o laboratório a cada push e pull request (ou manualmente, em Run workflow), sem subir VMs nem containers:
+# YAML e JSON, lab.env.example, sintaxe dos scripts, versões e IPs das VMs e "vagrant validate".
+# Quando o repositório tiver Docker (compose.yaml), o validar.py confere também o "docker compose config";
+# quando tiver infra/terraform, confere o formato do HCL.
+name: validar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependências
+        run: pip install pyyaml
+
+      - name: Validação estática
+        run: python3 tests/validar.py
+
+      - name: Sintaxe dos scripts
+        run: find . -name '*.sh' -not -path './.git/*' -print0 | xargs -0 -r -n1 bash -n
+
+      - name: OpenTofu (só se houver infra/terraform)
+        id: tofu
+        run: |
+          if [ -d infra/terraform ]; then echo "existe=sim" >> "$GITHUB_OUTPUT"; else echo "existe=nao" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Instalar o OpenTofu
+        if: steps.tofu.outputs.existe == 'sim'
+        uses: opentofu/setup-opentofu@v1
+
+      - name: Formato do HCL
+        if: steps.tofu.outputs.existe == 'sim'
+        run: tofu fmt -check -recursive infra/terraform

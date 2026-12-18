@@ -29,6 +29,7 @@ de trabalho e **não recebe pull request**: o que for aceito lá seria apagado n
 | [`05-zabbix-autorregistro-aws`](labs/05-zabbix-autorregistro-aws/README.md) | [Zabbix 8 na AWS: instâncias que se cadastram sozinhas pelo proxy](https://esteiralab.com.br/artigos/zabbix-8-autorregistro-aws-proxy/) | as dos artigos 1, 3 e 4 + EC2 na sua conta da AWS | <!-- lab:05 -->
 | [`06-zabbix-descoberta-snmp`](labs/06-zabbix-descoberta-snmp/README.md) | [Descoberta de rede com SNMP no Zabbix 8: o switch que se cadastra sozinho](https://esteiralab.com.br/artigos/zabbix-8-descoberta-rede-snmp/) | as do artigo 1 + sw-core-01 e sw-acesso-01 (MikroTik CHR, criadas pelo `VBoxManage`) | <!-- lab:06 -->
 | [`08-zabbix-atualizacao-7-para-8`](labs/08-zabbix-atualizacao-7-para-8/README.md) | [Atualizar o Zabbix 7.0 LTS para o 8.0 LTS: banco, templates e o que quebrou](https://esteiralab.com.br/artigos/zabbix-8-atualizacao-7-para-8/) | upg-app, upg-db, upg-proxy (próprias) | <!-- lab:08 -->
+| [`11-zabbix-timescaledb`](labs/11-zabbix-timescaledb/README.md) | [TimescaleDB no Zabbix 8: particionamento, compressão e o housekeeper que não acompanha](https://esteiralab.com.br/artigos/timescaledb-zabbix-8-compressao-housekeeper/) | as do artigo 1 (zabbix-app e zabbix-db) | <!-- lab:11 -->
 
 Os demais laboratórios entram aqui quando o artigo deles for publicado e o laboratório for
 reexecutado do zero.
@@ -45,6 +46,7 @@ reexecutado do zero.
 | Computador e conta da AWS (artigo 5) | os dos artigos 3 e 4; as EC2 a mais ficam em `t3.micro` com trava de custo (`trava_horas`) | <!-- lab:05 -->
 | Computador (artigo 6) | o mesmo do artigo 1, com **8 GB de RAM livres**; cada CHR (MikroTik, licença gratuita) usa 320 MB | <!-- lab:06 -->
 | Computador (artigo 8) | o mesmo, com **5 GB de RAM livres** (VMs próprias) | <!-- lab:08 -->
+| Computador (artigo 11) | as duas VMs do artigo 1 (**4 GB de RAM**), uns **6 GB livres** na raiz do `zabbix-db` e espaço para os snapshots | <!-- lab:11 -->
 
 Os scripts dos artigos rodam no **Windows PowerShell 5.1** (Windows sem WSL) ou dentro das
 VMs (bash). Cada lab diz em `TESTADO-EM.md` quando foi testado e com quais versões.

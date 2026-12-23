@@ -31,6 +31,7 @@ de trabalho e **não recebe pull request**: o que for aceito lá seria apagado n
 | [`08-zabbix-atualizacao-7-para-8`](labs/08-zabbix-atualizacao-7-para-8/README.md) | [Atualizar o Zabbix 7.0 LTS para o 8.0 LTS: banco, templates e o que quebrou](https://esteiralab.com.br/artigos/zabbix-8-atualizacao-7-para-8/) | upg-app, upg-db, upg-proxy (próprias) | <!-- lab:08 -->
 | [`11-zabbix-timescaledb`](labs/11-zabbix-timescaledb/README.md) | [TimescaleDB no Zabbix 8: particionamento, compressão e o housekeeper que não acompanha](https://esteiralab.com.br/artigos/timescaledb-zabbix-8-compressao-housekeeper/) | as do artigo 1 (zabbix-app e zabbix-db) | <!-- lab:11 -->
 | [`12-zabbix-grupos-de-proxy`](labs/12-zabbix-grupos-de-proxy/README.md) | [Grupos de proxy no Zabbix 8: um proxy cai, os hosts mudam sozinhos, e o que se perde no caminho](https://esteiralab.com.br/artigos/zabbix-8-grupos-de-proxy-failover/) | as do artigo 1 + gp-proxy-01, gp-proxy-02 e gp-agente | <!-- lab:12 -->
+| [`13-zabbix-clickhouse-historico`](labs/13-zabbix-clickhouse-historico/README.md) | [ClickHouse como histórico no Zabbix 8: quanto disco poupa, quando a consulta ganha e o que fica de fora](https://esteiralab.com.br/artigos/zabbix-8-clickhouse-historico/) | as do artigo 1 + ch-historico (ClickHouse) | <!-- lab:13 -->
 
 Os demais laboratórios entram aqui quando o artigo deles for publicado e o laboratório for
 reexecutado do zero.
